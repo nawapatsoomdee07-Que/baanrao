@@ -326,7 +326,8 @@ async function loadWeather(){
 loadEvents();loadWeather();
 let lastDay=key(now());
 setInterval(()=>{renderClock();if(key(now())!==lastDay){lastDay=key(now());renderAll()}},20000);
-loadVerses();loadHealth();if(sb)sb.channel("health").on("postgres_changes",{event:"*",schema:"public",table:"health_log"},()=>loadHealth()).subscribe();if(sb)sb.channel("events").on("postgres_changes",{event:"*",schema:"public",table:"family_events"},()=>loadEvents()).subscribe();setInterval(loadWeather,30*60000);
+const SHOW_HEALTH=false; // ปิดกล่องสุขภาพไว้ก่อน เปลี่ยนเป็น true เพื่อเปิดกลับ
+loadVerses();if(SHOW_HEALTH){loadHealth();if(sb)sb.channel("health").on("postgres_changes",{event:"*",schema:"public",table:"health_log"},()=>loadHealth()).subscribe();}if(sb)sb.channel("events").on("postgres_changes",{event:"*",schema:"public",table:"family_events"},()=>loadEvents()).subscribe();setInterval(loadWeather,30*60000);
 }
 </script>
 </body>
